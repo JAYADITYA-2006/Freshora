@@ -1,0 +1,439 @@
+
+/* GENERAL */
+.jayaditya-home {
+  width: 100%;
+  background: #f8faf5;
+  color: #242424;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.jayaditya-home a {
+  text-decoration: none;
+}
+
+/* WELCOME / HERO */
+.jay-welcome {
+  padding: 55px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  background: #f2f8e9;
+  min-height: 430px;
+}
+
+.jay-tagline {
+  color: #278b40;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.jay-welcome h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 18px 0;
+  color: #203b29;
+}
+
+.jay-welcome p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 25px;
+}
+
+.jay-welcome-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.jay-primary-btn,
+.jay-secondary-btn {
+  padding: 14px 23px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.jay-primary-btn {
+  background: #278b40;
+  color: white;
+}
+
+.jay-primary-btn:hover {
+  background: #176c2c;
+}
+
+.jay-secondary-btn {
+  border: 1px solid #278b40;
+  color: #278b40;
+  background: white;
+}
+
+.jay-secondary-btn:hover {
+  background: #e1f1df;
+}
+
+/* HERO IMAGE */
+.jay-hero-image {
+  position: relative;
+}
+
+.jay-hero-image img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.jay-floating-card {
+  position: absolute;
+  bottom: 18px;
+  left: -20px;
+  background: white;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.jay-floating-card span {
+  font-size: 30px;
+}
+
+.jay-floating-card strong,
+.jay-floating-card small {
+  display: block;
+}
+
+.jay-floating-card small {
+  color: #777;
+  margin-top: 4px;
+}
+
+/* COMMON SECTIONS */
+.jay-section {
+  padding: 55px 8%;
+}
+
+.jay-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 15px;
+}
+
+.jay-section-heading span {
+  color: #278b40;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.jay-section-heading h2 {
+  font-size: 29px;
+  margin-top: 9px;
+  color: #252525;
+}
+
+.jay-section-heading > a {
+  color: #278b40;
+  font-weight: bold;
+}
+
+/* CATEGORY CARDS */
+.jay-category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 17px;
+}
+
+.jay-category-card {
+  background: white;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  padding: 22px 12px;
+  text-align: center;
+  color: #252525;
+  transition: 0.3s;
+}
+
+.jay-category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+  border-color: #278b40;
+}
+
+.jay-category-icon {
+  width: 90px;
+  height: 90px;
+  background: #f1f7e9;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+}
+
+.jay-category-card h3 {
+  font-size: 14px;
+  min-height: 34px;
+}
+
+.jay-category-card > span {
+  color: #278b40;
+  font-size: 12px;
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+/* OFFER BANNER */
+.jay-offer-banner {
+  margin: 15px 8%;
+  padding: 35px 45px;
+  border-radius: 15px;
+  background: #e6f3d5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jay-offer-banner span {
+  color: #278b40;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.jay-offer-banner h2 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.jay-offer-banner p {
+  color: #666;
+  margin-bottom: 22px;
+}
+
+.jay-offer-btn {
+  display: inline-block;
+  background: #278b40;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.jay-offer-emoji {
+  font-size: 85px;
+}
+
+/* PRODUCT CARDS */
+.jay-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.jay-product-card {
+  background: white;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.jay-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.jay-product-image {
+  height: 155px;
+  background: #f1f7e9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 75px;
+}
+
+.jay-product-info {
+  padding: 15px;
+}
+
+.jay-product-info h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.jay-product-info p {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.jay-product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jay-product-bottom strong {
+  font-size: 18px;
+}
+
+.jay-product-bottom a {
+  background: #278b40;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* BENEFITS */
+.jay-benefits {
+  background: #f0f6eb;
+  padding: 55px 8%;
+}
+
+.jay-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.jay-benefit-grid > div {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.jay-benefit-grid span {
+  font-size: 38px;
+}
+
+.jay-benefit-grid h3 {
+  margin: 15px 0 10px;
+}
+
+.jay-benefit-grid p {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* BOTTOM BANNER */
+.jay-bottom-banner {
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+}
+
+.jay-bottom-banner h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.jay-bottom-banner p {
+  color: #777;
+  margin-bottom: 22px;
+}
+
+.jay-bottom-banner a {
+  display: inline-block;
+  background: #278b40;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .jay-category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .jay-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .jay-welcome h1 {
+    font-size: 38px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .jay-welcome {
+    grid-template-columns: 1fr;
+    padding: 40px 6%;
+    gap: 30px;
+  }
+
+  .jay-welcome h1 {
+    font-size: 34px;
+  }
+
+  .jay-hero-image img {
+    height: 240px;
+  }
+
+  .jay-floating-card {
+    left: 10px;
+  }
+
+  .jay-section {
+    padding: 40px 6%;
+  }
+
+  .jay-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .jay-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .jay-offer-banner {
+    margin: 10px 6%;
+    padding: 25px;
+  }
+
+  .jay-offer-banner h2 {
+    font-size: 23px;
+  }
+
+  .jay-offer-emoji {
+    font-size: 50px;
+  }
+
+  .jay-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .jay-benefits {
+    padding: 40px 6%;
+  }
+
+  .jay-benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jay-bottom-banner h2 {
+    font-size: 24px;
+  }
+}

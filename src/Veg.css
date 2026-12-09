@@ -1,0 +1,224 @@
+
+/* Main Page */
+.veg-page {
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding: 35px 6%;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.veg-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.veg-heading h1 {
+  color: #176b45;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.veg-heading p {
+  color: #777;
+  font-size: 16px;
+}
+
+/* Search */
+.veg-search {
+  max-width: 550px;
+  margin: 25px auto;
+}
+
+.veg-search input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.veg-search input:focus {
+  border-color: #176b45;
+}
+
+/* Cart Summary */
+.veg-cart-summary {
+  text-align: right;
+  color: #176b45;
+  font-weight: bold;
+  margin: 20px 0;
+  font-size: 16px;
+}
+
+/* Product Grid */
+.veg-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Product Card */
+.veg-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: 0.3s ease;
+}
+
+.veg-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Image */
+.veg-image {
+  height: 165px;
+  background: #f2f7f1;
+  position: relative;
+  padding: 10px;
+}
+
+.veg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Discount */
+.veg-discount {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  background: #176b45;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+/* Product Details */
+.veg-details {
+  padding: 15px;
+}
+
+.veg-details h3 {
+  font-size: 15px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.veg-weight {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* Prices */
+.veg-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.veg-price strong {
+  color: #176b45;
+  font-size: 19px;
+}
+
+.veg-price del {
+  color: #999;
+  font-size: 13px;
+}
+
+/* Add Cart Button */
+.veg-details button {
+  width: 100%;
+  padding: 11px 5px;
+  background: white;
+  color: #176b45;
+  border: 1px solid #176b45;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.veg-details button:hover {
+  background: #176b45;
+  color: white;
+}
+
+/* Empty Search */
+.veg-empty {
+  text-align: center;
+  color: #777;
+  grid-column: 1 / -1;
+  padding: 30px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .veg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .veg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .veg-page {
+    padding: 25px 4%;
+  }
+
+  .veg-heading h1 {
+    font-size: 26px;
+  }
+
+  .veg-image {
+    height: 130px;
+  }
+}
+
+@media (max-width: 360px) {
+  .veg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.quantity-controls button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quantity-controls span {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.add-cart-btn {
+  cursor: pointer;
+}
+
