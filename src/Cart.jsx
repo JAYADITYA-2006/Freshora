@@ -1,50 +1,146 @@
 
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
+  addToCart,
   decreaseQuantity,
-  removeFromCart
+  removeFromCart,
+  clearCart
 } from "./features/cartslice";
+import "./Cart.css";
 
 function Cart() {
-  const cartItems = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
+  const cartItems = useSelector((state) => state.cart.items);
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
+  const totalItems = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  const placeOrder = () => {
+    if (cartItems.length === 0) return;
+
+    alert("Your order has been placed successfully! 🎉");
+    dispatch(clearCart());
+  };
+
   return (
     <div className="cart-page">
-      <h1>My Shopping Cart</h1>
+      <div className="cart-heading">
+        <h1>My Shopping Cart 🛒</h1>
+        <p>{totalItems} items in your cart</p>
+      </div>
 
       {cartItems.length === 0 ? (
-        <h2>Your cart is empty!</h2>
+        <div className="empty-cart">
+          <div className="empty-cart-icon">🛒</div>
+          <h2>Your cart is empty!</h2>
+          <p>Add some fresh products to get started.</p>
+        </div>
       ) : (
-        <>
-          {cartItems.map((item) => (
-            <div key={item.id} className="cart-item">
-              <h3>{item.name}</h3>
-              <p>Price: ₹{item.price}</p>
-              <p>Quantity: {item.quantity}</p>
-
-              <button
-                onClick={() => dispatch(decreaseQuantity(item.id))}
+        <div className="cart-layout">
+          <div className="cart-products">
+            {cartItems.map((item) => (
+              <div
+                className="cart-product"
+                key={`${item.category}-${item.id}`}
               >
-                -
-              </button>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="cart-product-image"
+                />
 
-              <button
-                onClick={() => dispatch(removeFromCart(item.id))}
-              >
-                Remove
-              </button>
+                <div className="cart-product-info">
+                  <h3>{item.name}</h3>
+                  <p>{item.weight}</p>
+                  <strong>₹{item.price}</strong>
+
+                  <div className="cart-quantity">
+                    <button
+                      onClick={() =>
+                        dispatch(
+                          decreaseQuantity({
+                            id: item.id,
+                            category: item.category
+                          })
+                        )
+                      }
+                    >
+                      −
+                    </button>
+
+                    <span>{item.quantity}</span>
+
+                    <button
+                      onClick={() => dispatch(addToCart(item))}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div className="cart-product-right">
+                  <strong>₹{item.price * item.quantity}</strong>
+
+                  <button
+                    className="remove-item"
+                    onClick={() =>
+                      dispatch(
+                        removeFromCart({
+                          id: item.id,
+                          category: item.category
+                        })
+                      )
+                    }
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="cart-bill">
+            <h2>Bill Details</h2>
+
+            <div className="bill-row">
+              <span>Items ({totalItems})</span>
+              <span>₹{total}</span>
             </div>
-          ))}
 
-          <h2>Total: ₹{total}</h2>
-        </>
+            <div className="bill-row">
+              <span>Delivery Fee</span>
+              <span className="free-delivery">FREE</span>
+            </div>
+
+            <div className="bill-row">
+              <span>Handling Fee</span>
+              <span>₹0</span>
+            </div>
+
+            <hr />
+
+            <div className="bill-total">
+              <strong>Grand Total</strong>
+              <strong>₹{total}</strong>
+            </div>
+
+            <button className="place-order-btn" onClick={placeOrder}>
+              PLACE ORDER →
+            </button>
+
+            <p className="secure-checkout">
+              Freshness delivered straight to your doorstep!
+            </p>
+          </div>
+        </div>
       )}
     </div>
   );

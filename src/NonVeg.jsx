@@ -1,10 +1,32 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addToCart,
+  decreaseQuantity
+} from "./features/cartslice";
 import "./NonVeg.css";
 
 function NonVeg() {
-  const [cart, setCart] = useState({});
+  const dispatch = useDispatch();
   const [search, setSearch] = useState("");
+  const [toast, setToast] = useState(null);
+
+  const cartItems = useSelector((state) => state.cart.items);
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => setToast(null), 2500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const showToast = (name) => {
+    setToast({
+      id: Date.now(),
+      message: `${name} added to cart!`
+    });
+  };
 
   const products = [
     { id: 1, name: "Chicken Breast", weight: "500 g", price: 180, oldPrice: 220, image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=400" },
@@ -29,35 +51,39 @@ function NonVeg() {
     { id: 20, name: "Chicken Sausages", weight: "250 g", price: 130, oldPrice: 160, image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400" }
   ];
 
-  const addToCart = (id) => {
-    setCart((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1
-    }));
-  };
-
-  const removeFromCart = (id) => {
-    setCart((prev) => {
-      const updated = { ...prev };
-      if (updated[id] > 1) {
-        updated[id]--;
-      } else {
-        delete updated[id];
-      }
-      return updated;
-    });
+  const getQuantity = (id) => {
+    const item = cartItems.find(
+      (product) => product.id === id && product.category === "nonveg"
+    );
+    return item ? item.quantity : 0;
   };
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+  const nonVegCartCount = cartItems
+    .filter((item) => item.category === "nonveg")
+    .reduce((total, item) => total + item.quantity, 0);
+
+  const handleAdd = (product) => {
+    dispatch(addToCart({ ...product, category: "nonveg" }));
+    showToast(product.name);
+  };
 
   return (
     <div className="nonveg-page">
+      {toast && (
+        <div className="cart-toast" key={toast.id}>
+          <span className="toast-check">✓</span>
+          {toast.message}
+        </div>
+      )}
+
       <h1>Fresh Non-Veg 🥩</h1>
-      <p className="nonveg-subtitle">Fresh meat, seafood and eggs delivered to your door</p>
+      <p className="nonveg-subtitle">
+        Fresh meat, seafood and eggs delivered to your door
+      </p>
 
       <input
         className="nonveg-search"
@@ -68,7 +94,7 @@ function NonVeg() {
       />
 
       <div className="nonveg-cart-summary">
-        🛒 Cart Items: {cartCount}
+        🛒 Cart Items: {nonVegCartCount}
       </div>
 
       <div className="nonveg-grid">
@@ -90,19 +116,30 @@ function NonVeg() {
                 <del>₹{product.oldPrice}</del>
               </div>
 
-              {cart[product.id] ? (
-                <div className="nonveg-quantity">
-                  <button onClick={() => removeFromCart(product.id)}>-</button>
-                  <span>{cart[product.id]}</span>
-                  <button onClick={() => addToCart(product.id)}>+</button>
-                </div>
-              ) : (
+              {getQuantity(product.id) === 0 ? (
                 <button
                   className="nonveg-add-btn"
-                  onClick={() => addToCart(product.id)}
+                  onClick={() => handleAdd(product)}
                 >
-                  ADD
+                  ADD TO CART
                 </button>
+              ) : (
+                <div className="nonveg-quantity">
+                  <button
+                    onClick={() =>
+                      dispatch(decreaseQuantity({
+                        id: product.id,
+                        category: "nonveg"
+                      }))
+                    }
+                  >
+                    −
+                  </button>
+
+                  <span>{getQuantity(product.id)}</span>
+
+                  <button onClick={() => handleAdd(product)}>+</button>
+                </div>
               )}
             </div>
           </div>
@@ -117,4 +154,3 @@ function NonVeg() {
 }
 
 export default NonVeg;
-

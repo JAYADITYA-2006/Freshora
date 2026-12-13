@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addToCart,
@@ -9,19 +9,32 @@ import "./Veg.css";
 
 function Veg() {
   const dispatch = useDispatch();
-
   const [search, setSearch] = useState("");
+  const [toast, setToast] = useState(null);
 
   const cartItems = useSelector((state) => state.cart.items);
 
- 
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => setToast(null), 2500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const showToast = (name) => {
+    setToast({
+      id: Date.now(),
+      message: `${name} added to cart!`
+    });
+  };
+
   const getQuantity = (id) => {
     const item = cartItems.find(
       (product) => product.id === id && product.category === "veg"
     );
-
     return item ? item.quantity : 0;
   };
+
   const vegetables = [
     { id: 1, name: "Fresh Tomato", weight: "500 g", price: 25, oldPrice: 35, image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" },
     { id: 2, name: "Potato", weight: "1 kg", price: 30, oldPrice: 40, image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" },
@@ -45,19 +58,28 @@ function Veg() {
     { id: 20, name: "Red Bell Pepper", weight: "500 g", price: 60, oldPrice: 80, image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400" }
   ];
 
-  // Search filter
   const filteredVegetables = vegetables.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Total cart quantity
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  const handleAdd = (item) => {
+    dispatch(addToCart({ ...item, category: "veg" }));
+    showToast(item.name);
+  };
+
   return (
     <div className="veg-page">
+      {toast && (
+        <div className="cart-toast" key={toast.id}>
+          <span className="toast-check">✓</span>
+          {toast.message}
+        </div>
+      )}
 
       <div className="veg-heading">
         <h1>Fresh Vegetables 🥦</h1>
@@ -78,23 +100,17 @@ function Veg() {
       </div>
 
       <div className="veg-grid">
-
         {filteredVegetables.map((item) => (
-
           <div className="veg-card" key={item.id}>
-
             <div className="veg-image">
               <img src={item.image} alt={item.name} />
-
               <span className="veg-discount">
                 {Math.round((1 - item.price / item.oldPrice) * 100)}% OFF
               </span>
             </div>
 
             <div className="veg-details">
-
               <h3>{item.name}</h3>
-
               <p className="veg-weight">{item.weight}</p>
 
               <div className="veg-price">
@@ -103,33 +119,20 @@ function Veg() {
               </div>
 
               {getQuantity(item.id) === 0 ? (
-
                 <button
                   className="add-cart-btn"
-                  onClick={() =>
-                    dispatch(
-                      addToCart({
-                        ...item,
-                        category: "veg"
-                      })
-                    )
-                  }
+                  onClick={() => handleAdd(item)}
                 >
                   ADD TO CART
                 </button>
-
               ) : (
-
                 <div className="quantity-controls">
-
                   <button
                     onClick={() =>
-                      dispatch(
-                        decreaseQuantity({
-                          id: item.id,
-                          category: "veg"
-                        })
-                      )
+                      dispatch(decreaseQuantity({
+                        id: item.id,
+                        category: "veg"
+                      }))
                     }
                   >
                     −
@@ -137,35 +140,17 @@ function Veg() {
 
                   <span>{getQuantity(item.id)}</span>
 
-                  <button
-                    onClick={() =>
-                      dispatch(
-                        addToCart({
-                          ...item,
-                          category: "veg"
-                        })
-                      )
-                    }
-                  >
-                    +
-                  </button>
-
+                  <button onClick={() => handleAdd(item)}>+</button>
                 </div>
-
               )}
-
             </div>
-
           </div>
-
         ))}
 
         {filteredVegetables.length === 0 && (
           <p className="veg-empty">No vegetables found!</p>
         )}
-
       </div>
-
     </div>
   );
 }

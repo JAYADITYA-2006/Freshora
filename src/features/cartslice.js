@@ -2,18 +2,22 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  items: []
+  items: [],
 };
 
 const cartSlice = createSlice({
   name: "cart",
   initialState,
+
   reducers: {
+    // Add item or increase its quantity
     addToCart: (state, action) => {
       const product = action.payload;
 
       const existingItem = state.items.find(
-        (item) => item.id === product.id
+        (item) =>
+          item.id === product.id &&
+          item.category === product.category
       );
 
       if (existingItem) {
@@ -21,39 +25,62 @@ const cartSlice = createSlice({
       } else {
         state.items.push({
           ...product,
-          quantity: 1
+          quantity: 1,
         });
       }
     },
 
+    // Decrease item quantity
     decreaseQuantity: (state, action) => {
-      const item = state.items.find(
-        (item) => item.id === action.payload
+      const { id, category } = action.payload;
+
+      const existingItem = state.items.find(
+        (item) =>
+          item.id === id &&
+          item.category === category
       );
 
-      if (item) {
-        item.quantity -= 1;
+      if (existingItem) {
+        existingItem.quantity -= 1;
 
-        if (item.quantity <= 0) {
+        // Remove item when quantity becomes zero
+        if (existingItem.quantity <= 0) {
           state.items = state.items.filter(
-            (product) => product.id !== action.payload
+            (item) =>
+              !(
+                item.id === id &&
+                item.category === category
+              )
           );
         }
       }
     },
 
+    // Remove item completely
     removeFromCart: (state, action) => {
+      const { id, category } = action.payload;
+
       state.items = state.items.filter(
-        (item) => item.id !== action.payload
+        (item) =>
+          !(
+            item.id === id &&
+            item.category === category
+          )
       );
-    }
-  }
+    },
+
+    // Empty the entire cart
+    clearCart: (state) => {
+      state.items = [];
+    },
+  },
 });
 
 export const {
   addToCart,
   decreaseQuantity,
-  removeFromCart
+  removeFromCart,
+  clearCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
