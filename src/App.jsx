@@ -7,7 +7,7 @@ import Cart from "./Cart.jsx";
 import Home from "./Home.jsx";
 import Veg from "./Veg.jsx";
 import NonVeg from "./NonVeg.jsx";
-import AboutUs from "./AboutUs.jsx";
+import AboutUs from "./Aboutus.jsx";
 
 import "./App.css";
 
