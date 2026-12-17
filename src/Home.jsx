@@ -23,15 +23,16 @@ function Home() {
   return (
     <div className="jayaditya-home">
 
-      {/* Welcome Section */}
       <section className="jay-welcome">
         <div>
           <span className="jay-tagline">YOUR DAILY GROCERY PARTNER</span>
-          <h1>Everything Fresh.<br />
-            Everything You Need.</h1>
+          <h1>
+            Everything Fresh.<br />
+            Everything You Need.
+          </h1>
           <p>
             Shop fresh vegetables, fruits, meat and everyday essentials
-            at Jayaditya.
+            at Freshora.
           </p>
 
           <div className="jay-welcome-buttons">
@@ -59,7 +60,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Categories */}
       <section className="jay-section">
         <div className="jay-section-heading">
           <div>
@@ -86,7 +86,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Promotional Banner */}
       <section className="jay-offer-banner">
         <div>
           <span>FRESHNESS STARTS HERE</span>
@@ -99,7 +98,6 @@ function Home() {
         <div className="jay-offer-emoji">🛍️</div>
       </section>
 
-      {/* Popular Products */}
       <section className="jay-section">
         <div className="jay-section-heading">
           <div>
@@ -128,11 +126,10 @@ function Home() {
         </div>
       </section>
 
-      {/* Why Jayaditya */}
       <section className="jay-benefits">
         <div className="jay-section-heading">
           <div>
-            <span>THE JAYADITYA PROMISE</span>
+            <span>THE FRESHORA PROMISE</span>
             <h2>Why Shop With Us?</h2>
           </div>
         </div>
@@ -158,10 +155,9 @@ function Home() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section className="jay-bottom-banner">
         <h2>Ready to Fill Your Basket?</h2>
-        <p>Discover your everyday grocery essentials at Jayaditya.</p>
+        <p>Discover your everyday grocery essentials at Freshora.</p>
         <Link to="/veg">Explore Products →</Link>
       </section>
 

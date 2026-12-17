@@ -25,17 +25,15 @@ function App() {
   return (
     <BrowserRouter>
       <header className="site-header">
-
         <NavLink to="/" className="site-logo">
           <span className="logo-icon">🛒</span>
           <span>
-            JAYADITYA
+            FRESHORA
             <small>FRESHNESS AT YOUR DOORSTEP</small>
           </span>
         </NavLink>
 
         <nav className="navigation-buttons">
-
           <NavLink to="/" end className="nav-button">
             <span>⌂</span> Home
           </NavLink>
@@ -67,7 +65,6 @@ function App() {
               <span className="cart-count">{cartCount}</span>
             )}
           </NavLink>
-
         </nav>
       </header>
 
@@ -84,9 +81,9 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <h2>JAYADITYA</h2>
+        <h2>FRESHORA</h2>
         <p>Freshness at Your Doorstep.</p>
-        <p>© 2026 Jayaditya Grocery Store. All Rights Reserved.</p>
+        <p>© 2026 Freshora Grocery Store. All Rights Reserved.</p>
       </footer>
     </BrowserRouter>
   );
