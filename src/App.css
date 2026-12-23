@@ -1,225 +1,229 @@
 
-/* GLOBAL RESET */
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8faf5;
-  color: #252525;
-}
-
-/* HEADER */
 .site-header {
   width: 100%;
-  min-height: 90px;
-  padding: 15px 7%;
-  background: #ffffff;
-
+  min-height: 85px;
+  background: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 25px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  padding: 15px 35px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-/* LOGO */
 .site-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-
   text-decoration: none;
-  color: #218838;
-
-  font-size: 25px;
+  color: #198754;
+  font-size: 23px;
   font-weight: 800;
-  letter-spacing: 1px;
   white-space: nowrap;
 }
 
 .logo-icon {
-  font-size: 35px;
+  font-size: 32px;
 }
 
 .site-logo small {
   display: block;
   font-size: 9px;
+  letter-spacing: 1px;
   color: #777;
-  letter-spacing: 1.2px;
-  margin-top: 5px;
+  margin-top: 3px;
 }
 
-/* NAVIGATION CONTAINER */
 .navigation-buttons {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-/* INDIVIDUAL BUTTONS */
 .nav-button {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-
-  padding: 13px 21px;
-
-  background: #f5f8f2;
-  color: #333333;
-
-  border: 1px solid #e5ebdf;
-  border-radius: 9px;
-
+  gap: 6px;
+  padding: 10px 12px;
   text-decoration: none;
-  font-size: 15px;
+  color: #333;
+  font-size: 14px;
   font-weight: 600;
-
+  border-radius: 7px;
+  transition: 0.3s;
   white-space: nowrap;
-  transition: all 0.3s ease;
 }
 
-/* BUTTON HOVER */
-.nav-button:hover {
-  background: #e6f4e5;
-  color: #218838;
-  border-color: #218838;
-  transform: translateY(-2px);
-}
-
-/* ACTIVE BUTTON */
+.nav-button:hover,
 .nav-button.active {
-  background: #218838;
-  color: #ffffff;
-  border-color: #218838;
-  box-shadow: 0 4px 10px rgba(33, 136, 56, 0.2);
+  background: #e8f5ed;
+  color: #198754;
 }
 
-/* MAIN */
-main {
-  min-height: 70vh;
-}
-
-/* FOOTER */
-.site-footer {
-  background: #173d27;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
-
-.site-footer h2 {
-  color: #9be5a4;
-  margin-bottom: 10px;
-}
-
-.site-footer p {
-  font-size: 13px;
-  color: #dddddd;
-  margin-top: 8px;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-  .site-header {
-    flex-direction: column;
-    padding: 18px;
-    gap: 18px;
-  }
-
-  .navigation-buttons {
-    flex-wrap: wrap;
-  }
-}
-
-/* MOBILE */
-@media (max-width: 550px) {
-  .navigation-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    width: 100%;
-    gap: 10px;
-  }
-
-  .nav-button {
-    padding: 12px 10px;
-    font-size: 14px;
-  }
-
-  .site-logo {
-    font-size: 22px;
-  }
-}
-
-/* CART BUTTON */
 .cart-nav-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
+  background: #198754;
+  color: white;
+}
+
+.cart-nav-button:hover,
+.cart-nav-button.active {
+  background: #146c43;
+  color: white;
 }
 
 .cart-count {
-  background: #e53935;
+  background: #ff5722;
   color: white;
   min-width: 20px;
   height: 20px;
-  padding: 0 5px;
-  border-radius: 50px;
-  display: inline-flex;
+  border-radius: 50%;
+  display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: bold;
 }
 
-.cart-toast {
-  position: fixed;
-  top: 100px;
-  right: 25px;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  color: #176b3a;
-  padding: 16px 24px;
-  border-radius: 10px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
-  border-left: 5px solid #16a34a;
+.user-welcome {
+  color: #198754;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  padding: 10px 16px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
   font-weight: 600;
-  animation: toastSlide 0.3s ease-out;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  background: #bb2d3b;
+}
+
+/* Toast Notification - Top Right */
+
+.cart-toast {
+  position: fixed !important;
+  top: 100px !important;
+  right: 25px !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: fit-content !important;
+  height: auto !important;
+  min-height: unset !important;
+  max-width: calc(100vw - 30px);
+
+  background: #198754 !important;
+  color: white !important;
+
+  padding: 13px 20px !important;
+  border-radius: 8px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+
+  z-index: 99999 !important;
+  animation: toastSlide 0.3s ease !important;
 }
 
 .toast-check {
-  background: #16a34a;
-  color: white;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
+  font-size: 18px !important;
+  font-weight: bold !important;
 }
 
 @keyframes toastSlide {
   from {
     opacity: 0;
-    transform: translateX(40px);
+    transform: translateX(30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  background: #173d2b;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+}
+
+.site-footer h2 {
+  margin-bottom: 8px;
+  color: #8ee0a9;
+}
+
+.site-footer p {
+  font-size: 13px;
+  margin: 7px 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .site-header {
+    justify-content: center;
+  }
+
+  .navigation-buttons {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 15px;
+  }
+
+  .navigation-buttons {
+    gap: 6px;
+  }
+
+  .nav-button {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .user-welcome {
+    font-size: 12px;
+  }
+
+  .logout-btn {
+    padding: 8px 12px;
+  }
+
+  .cart-toast {
+    top: 100px !important;
+    right: 12px !important;
   }
 }

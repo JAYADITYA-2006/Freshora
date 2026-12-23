@@ -1,19 +1,30 @@
 
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+// Importing cart actions to add and decrease product quantities.
 import {
   addToCart,
   decreaseQuantity
 } from "./features/cartslice";
+
+// Using the same CSS file as the Veg page for styling.
 import "./Veg.css";
 
 function Desserts() {
+  // Used to perform cart operations through Redux.
   const dispatch = useDispatch();
+
+  // Getting all cart items from the Redux store.
   const cartItems = useSelector((state) => state.cart.items);
 
+  // State to store the search text entered by the user.
   const [search, setSearch] = useState("");
+
+  // State to display toast notification messages.
   const [toast, setToast] = useState("");
 
+  // Automatically hiding the toast message after 2.5 seconds.
   useEffect(() => {
     if (toast) {
       const timer = setTimeout(() => setToast(""), 2500);
@@ -21,10 +32,12 @@ function Desserts() {
     }
   }, [toast]);
 
+  // Function to display a notification message.
   const showToast = (message) => {
     setToast(message);
   };
 
+  // List of 20 dessert products with their name, weight, price and image.
   const desserts = [
     { id: 301, name: "Chocolate Cake", weight: "500 g", price: 299, oldPrice: 350, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" },
     { id: 302, name: "Black Forest Cake", weight: "500 g", price: 320, oldPrice: 380, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" },
@@ -48,6 +61,7 @@ function Desserts() {
     { id: 320, name: "Fruit Custard", weight: "250 g", price: 80, oldPrice: 100, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" }
   ];
 
+  // Checking the quantity of a particular dessert in the cart.
   const getQuantity = (id) => {
     const item = cartItems.find(
       (item) => item.id === id && item.category === "desserts"
@@ -55,11 +69,13 @@ function Desserts() {
     return item ? item.quantity : 0;
   };
 
+  // Function to add a dessert to the cart.
   const handleAdd = (item) => {
     dispatch(addToCart({ ...item, category: "desserts" }));
     showToast(`${item.name} added to cart!`);
   };
 
+  // Function to decrease the quantity of a dessert.
   const handleDecrease = (item) => {
     const quantity = getQuantity(item.id);
 
@@ -68,6 +84,7 @@ function Desserts() {
       category: "desserts"
     }));
 
+    // Showing different messages depending on the remaining quantity.
     if (quantity === 1) {
       showToast(`${item.name} removed from cart!`);
     } else {
@@ -75,10 +92,12 @@ function Desserts() {
     }
   };
 
+  // Filtering desserts based on the name entered in the search box.
   const filteredDesserts = desserts.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Calculating the total quantity of all products in the cart.
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -87,6 +106,7 @@ function Desserts() {
   return (
     <div className="veg-page">
 
+      {/* Displaying toast messages after cart operations. */}
       {toast && (
         <div className="cart-toast">
           <span className="toast-check">✓</span>
@@ -94,8 +114,10 @@ function Desserts() {
         </div>
       )}
 
+      {/* Main heading of the Desserts page. */}
       <h1 className="veg-heading">🍰 Delicious Desserts</h1>
 
+      {/* Search box to find a particular dessert. */}
       <input
         type="text"
         className="veg-search"
@@ -104,12 +126,15 @@ function Desserts() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {/* Showing the total number of items in the cart. */}
       <div className="veg-cart-summary">
         🛒 Cart Items: {totalCartItems}
       </div>
 
+      {/* Displaying all the desserts that match the search. */}
       <div className="veg-grid">
         {filteredDesserts.map((item) => {
+          // Getting the current quantity and calculating the discount.
           const quantity = getQuantity(item.id);
           const discount = Math.round(
             ((item.oldPrice - item.price) / item.oldPrice) * 100
@@ -118,20 +143,25 @@ function Desserts() {
           return (
             <div className="veg-card" key={item.id}>
 
+              {/* Displaying the dessert image and discount percentage. */}
               <div className="veg-image">
                 <img src={item.image} alt={item.name} />
                 <span className="veg-discount">{discount}% OFF</span>
               </div>
 
+              {/* Displaying the dessert name, weight and prices. */}
               <div className="veg-details">
                 <h3>{item.name}</h3>
                 <p className="veg-weight">{item.weight}</p>
 
+                {/* Showing the current price and original price. */}
                 <div className="veg-price">
                   <strong>₹{item.price}</strong>
                   <del>₹{item.oldPrice}</del>
                 </div>
 
+                {/* Showing Add button when quantity is zero.
+                    Otherwise, displaying quantity controls. */}
                 {quantity === 0 ? (
                   <button
                     className="add-cart-btn"
@@ -157,6 +187,7 @@ function Desserts() {
         })}
       </div>
 
+      {/* Displaying a message when no matching dessert is found. */}
       {filteredDesserts.length === 0 && (
         <p className="veg-empty">No desserts found!</p>
       )}

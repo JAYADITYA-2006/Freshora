@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
+
+  // List of grocery categories displayed on the home page.
+  // Each category has a name, emoji and link to its respective page.
   const categories = [
     { name: "Fresh Vegetables", emoji: "🥦", link: "/veg" },
     { name: "Fresh Fruits", emoji: "🍎", link: "/veg" },
@@ -13,6 +16,7 @@ function Home() {
     { name: "Daily Essentials", emoji: "🛒", link: "/veg" }
   ];
 
+  // List of some popular products shown on the home page.
   const popularProducts = [
     { name: "Fresh Tomatoes", weight: "500 g", price: 30, emoji: "🍅", link: "/veg" },
     { name: "Fresh Potatoes", weight: "1 kg", price: 35, emoji: "🥔", link: "/veg" },
@@ -23,6 +27,7 @@ function Home() {
   return (
     <div className="jayaditya-home">
 
+      {/* Welcome section with the main heading, description and shopping buttons. */}
       <section className="jay-welcome">
         <div>
           <span className="jay-tagline">YOUR DAILY GROCERY PARTNER</span>
@@ -35,6 +40,7 @@ function Home() {
             at Freshora.
           </p>
 
+          {/* These buttons take users to the grocery and non-veg pages. */}
           <div className="jay-welcome-buttons">
             <Link to="/veg" className="jay-primary-btn">
               Shop Groceries
@@ -45,6 +51,7 @@ function Home() {
           </div>
         </div>
 
+        {/* Main grocery image with a small floating information card. */}
         <div className="jay-hero-image">
           <img
             src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
@@ -60,6 +67,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Category section where users can explore different grocery categories. */}
       <section className="jay-section">
         <div className="jay-section-heading">
           <div>
@@ -69,6 +77,7 @@ function Home() {
           <Link to="/veg">Explore All →</Link>
         </div>
 
+        {/* Using map() to display all categories from the categories array. */}
         <div className="jay-category-grid">
           {categories.map((category, index) => (
             <Link
@@ -86,6 +95,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Offer banner to encourage customers to start shopping. */}
       <section className="jay-offer-banner">
         <div>
           <span>FRESHNESS STARTS HERE</span>
@@ -98,6 +108,7 @@ function Home() {
         <div className="jay-offer-emoji">🛍️</div>
       </section>
 
+      {/* Popular products section showing some customer favourite items. */}
       <section className="jay-section">
         <div className="jay-section-heading">
           <div>
@@ -107,6 +118,7 @@ function Home() {
           <Link to="/veg">View All →</Link>
         </div>
 
+        {/* Displaying popular products using the map() method. */}
         <div className="jay-product-grid">
           {popularProducts.map((product, index) => (
             <div className="jay-product-card" key={index}>
@@ -126,6 +138,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Section explaining the benefits of shopping at Freshora. */}
       <section className="jay-benefits">
         <div className="jay-section-heading">
           <div>
@@ -134,6 +147,7 @@ function Home() {
           </div>
         </div>
 
+        {/* Displaying three main benefits of our grocery store. */}
         <div className="jay-benefit-grid">
           <div>
             <span>🌿</span>
@@ -155,6 +169,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Final banner encouraging users to explore grocery products. */}
       <section className="jay-bottom-banner">
         <h2>Ready to Fill Your Basket?</h2>
         <p>Discover your everyday grocery essentials at Freshora.</p>

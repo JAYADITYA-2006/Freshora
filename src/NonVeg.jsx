@@ -7,13 +7,19 @@ import {
 } from "./features/cartslice";
 import "./NonVeg.css";
 
+// This component is used to display all the non-veg products.
 function NonVeg() {
+  // Used to send actions to the Redux store.
   const dispatch = useDispatch();
+
+  // These states are used for searching products and showing toast messages.
   const [search, setSearch] = useState("");
   const [toast, setToast] = useState(null);
 
+  // Getting cart items from the Redux store.
   const cartItems = useSelector((state) => state.cart.items);
 
+  // This useEffect automatically hides the toast message after 2.5 seconds.
   useEffect(() => {
     if (!toast) return;
 
@@ -21,6 +27,7 @@ function NonVeg() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  // This function displays a message when a product is added to the cart.
   const showToast = (name) => {
     setToast({
       id: Date.now(),
@@ -28,6 +35,7 @@ function NonVeg() {
     });
   };
 
+  // List of all non-veg products with their details and images.
   const products = [
     { id: 1, name: "Chicken Breast", weight: "500 g", price: 180, oldPrice: 220, image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=400" },
     { id: 2, name: "Chicken Curry Cut", weight: "500 g", price: 150, oldPrice: 190, image: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=400" },
@@ -51,6 +59,7 @@ function NonVeg() {
     { id: 20, name: "Chicken Sausages", weight: "250 g", price: 130, oldPrice: 160, image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400" }
   ];
 
+  // This function checks the quantity of a particular product in the cart.
   const getQuantity = (id) => {
     const item = cartItems.find(
       (product) => product.id === id && product.category === "nonveg"
@@ -58,14 +67,17 @@ function NonVeg() {
     return item ? item.quantity : 0;
   };
 
+  // Filtering products based on the text entered in the search box.
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Counting the total quantity of non-veg items added to the cart.
   const nonVegCartCount = cartItems
     .filter((item) => item.category === "nonveg")
     .reduce((total, item) => total + item.quantity, 0);
 
+  // This function adds the selected product to the cart and shows a toast.
   const handleAdd = (product) => {
     dispatch(addToCart({ ...product, category: "nonveg" }));
     showToast(product.name);
@@ -73,6 +85,7 @@ function NonVeg() {
 
   return (
     <div className="nonveg-page">
+      {/* Displaying the toast message when a product is added. */}
       {toast && (
         <div className="cart-toast" key={toast.id}>
           <span className="toast-check">✓</span>
@@ -80,11 +93,13 @@ function NonVeg() {
         </div>
       )}
 
+      {/* Heading and description of the non-veg page. */}
       <h1>Fresh Non-Veg 🥩</h1>
       <p className="nonveg-subtitle">
         Fresh meat, seafood and eggs delivered to your door
       </p>
 
+      {/* Search box to find non-veg products easily. */}
       <input
         className="nonveg-search"
         type="text"
@@ -93,13 +108,16 @@ function NonVeg() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {/* Showing the total number of non-veg items in the cart. */}
       <div className="nonveg-cart-summary">
         🛒 Cart Items: {nonVegCartCount}
       </div>
 
+      {/* Displaying all the products that match the search. */}
       <div className="nonveg-grid">
         {filteredProducts.map((product) => (
           <div className="nonveg-card" key={product.id}>
+            {/* Product image and discount percentage. */}
             <div className="nonveg-image-container">
               <img src={product.image} alt={product.name} />
               <span className="nonveg-discount">
@@ -107,6 +125,7 @@ function NonVeg() {
               </span>
             </div>
 
+            {/* Displaying product name, weight and price details. */}
             <div className="nonveg-details">
               <h3>{product.name}</h3>
               <p className="nonveg-weight">{product.weight}</p>
@@ -116,6 +135,8 @@ function NonVeg() {
                 <del>₹{product.oldPrice}</del>
               </div>
 
+              {/* If quantity is zero, showing ADD TO CART button.
+                  Otherwise, showing plus and minus buttons. */}
               {getQuantity(product.id) === 0 ? (
                 <button
                   className="nonveg-add-btn"
@@ -125,6 +146,7 @@ function NonVeg() {
                 </button>
               ) : (
                 <div className="nonveg-quantity">
+                  {/* Minus button decreases the product quantity. */}
                   <button
                     onClick={() =>
                       dispatch(decreaseQuantity({
@@ -136,8 +158,10 @@ function NonVeg() {
                     −
                   </button>
 
+                  {/* Showing the current quantity of the product. */}
                   <span>{getQuantity(product.id)}</span>
 
+                  {/* Plus button increases the product quantity. */}
                   <button onClick={() => handleAdd(product)}>+</button>
                 </div>
               )}
@@ -146,6 +170,7 @@ function NonVeg() {
         ))}
       </div>
 
+      {/* Showing this message when no product matches the search. */}
       {filteredProducts.length === 0 && (
         <p className="nonveg-no-results">No products found.</p>
       )}

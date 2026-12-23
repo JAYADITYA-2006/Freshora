@@ -1,19 +1,30 @@
 
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+// Importing cart actions to add and decrease product quantities.
 import {
   addToCart,
   decreaseQuantity
 } from "./features/cartslice";
+
+// Using the same CSS file as the Veg page for styling.
 import "./Veg.css";
 
 function CoolDrinks() {
+  // Used to send actions to the Redux store.
   const dispatch = useDispatch();
+
+  // State to store the search text entered by the user.
   const [search, setSearch] = useState("");
+
+  // State to display toast notification messages.
   const [toast, setToast] = useState(null);
 
+  // Getting all cart items from the Redux store.
   const cartItems = useSelector((state) => state.cart.items);
 
+  // This useEffect automatically hides the toast after 2.5 seconds.
   useEffect(() => {
     if (!toast) return;
 
@@ -21,6 +32,7 @@ function CoolDrinks() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  // Function to display a message whenever a drink is added to the cart.
   const showToast = (name) => {
     setToast({
       id: Date.now(),
@@ -28,6 +40,7 @@ function CoolDrinks() {
     });
   };
 
+  // Checking how many quantities of a particular drink are in the cart.
   const getQuantity = (id) => {
     const item = cartItems.find(
       (product) =>
@@ -36,6 +49,7 @@ function CoolDrinks() {
     return item ? item.quantity : 0;
   };
 
+  // List of 20 cool drink products with their name, price, weight and image.
   const drinks = [
     { id: 1, name: "Coca-Cola", weight: "750 ml", price: 40, oldPrice: 50, image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400" },
     { id: 2, name: "Pepsi", weight: "750 ml", price: 40, oldPrice: 50, image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400" },
@@ -59,15 +73,18 @@ function CoolDrinks() {
     { id: 20, name: "Mineral Water", weight: "1 L", price: 20, oldPrice: 25, image: "https://images.unsplash.com/photo-1560023907-5f339617ea30?w=400" }
   ];
 
+  // Filtering the drinks based on the name entered in the search box.
   const filteredDrinks = drinks.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Calculating the total number of items present in the cart.
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // Function to add a drink to the cart using Redux.
   const handleAdd = (item) => {
     dispatch(addToCart({ ...item, category: "cooldrinks" }));
     showToast(item.name);
@@ -75,6 +92,8 @@ function CoolDrinks() {
 
   return (
     <div className="veg-page">
+
+      {/* Showing a small notification when a drink is added to the cart. */}
       {toast && (
         <div className="cart-toast" key={toast.id}>
           <span className="toast-check">✓</span>
@@ -82,11 +101,13 @@ function CoolDrinks() {
         </div>
       )}
 
+      {/* Main heading and description of the Cool Drinks page. */}
       <div className="veg-heading">
         <h1>Cool Drinks 🥤</h1>
         <p>Refresh yourself with your favourite drinks!</p>
       </div>
 
+      {/* Search box to find a particular cool drink. */}
       <div className="veg-search">
         <input
           type="text"
@@ -96,13 +117,17 @@ function CoolDrinks() {
         />
       </div>
 
+      {/* Displaying the total quantity of products in the cart. */}
       <div className="veg-cart-summary">
         🛒 Cart Items: {totalCartItems}
       </div>
 
+      {/* Displaying all the filtered cool drink products. */}
       <div className="veg-grid">
         {filteredDrinks.map((item) => (
           <div className="veg-card" key={item.id}>
+
+            {/* Product image and discount percentage. */}
             <div className="veg-image">
               <img src={item.image} alt={item.name} />
               <span className="veg-discount">
@@ -110,15 +135,19 @@ function CoolDrinks() {
               </span>
             </div>
 
+            {/* Displaying product name, weight and prices. */}
             <div className="veg-details">
               <h3>{item.name}</h3>
               <p className="veg-weight">{item.weight}</p>
 
+              {/* Showing current price and original price. */}
               <div className="veg-price">
                 <strong>₹{item.price}</strong>
                 <del>₹{item.oldPrice}</del>
               </div>
 
+              {/* If the product is not in the cart, showing the Add to Cart button.
+                  Otherwise, showing plus and minus quantity buttons. */}
               {getQuantity(item.id) === 0 ? (
                 <button
                   className="add-cart-btn"
@@ -148,6 +177,7 @@ function CoolDrinks() {
           </div>
         ))}
 
+        {/* Displaying this message when the search does not find any drink. */}
         {filteredDrinks.length === 0 && (
           <p className="veg-empty">No cool drinks found!</p>
         )}

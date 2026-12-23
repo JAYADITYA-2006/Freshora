@@ -7,13 +7,19 @@ import {
 } from "./features/cartslice";
 import "./Veg.css";
 
+// This component is used to display all the fresh vegetables.
 function Veg() {
+  // Used to dispatch actions to the Redux store.
   const dispatch = useDispatch();
+
+  // These states are used for searching vegetables and displaying toast messages.
   const [search, setSearch] = useState("");
   const [toast, setToast] = useState(null);
 
+  // Getting the cart items from the Redux store.
   const cartItems = useSelector((state) => state.cart.items);
 
+  // This useEffect hides the toast message automatically after 2.5 seconds.
   useEffect(() => {
     if (!toast) return;
 
@@ -21,6 +27,7 @@ function Veg() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  // This function displays a message when a vegetable is added to the cart.
   const showToast = (name) => {
     setToast({
       id: Date.now(),
@@ -28,6 +35,7 @@ function Veg() {
     });
   };
 
+  // This function checks how many quantities of a particular vegetable are in the cart.
   const getQuantity = (id) => {
     const item = cartItems.find(
       (product) => product.id === id && product.category === "veg"
@@ -35,6 +43,7 @@ function Veg() {
     return item ? item.quantity : 0;
   };
 
+  // List of vegetables with their names, weights, prices and images.
   const vegetables = [
     { id: 1, name: "Fresh Tomato", weight: "500 g", price: 25, oldPrice: 35, image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" },
     { id: 2, name: "Potato", weight: "1 kg", price: 30, oldPrice: 40, image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" },
@@ -58,15 +67,18 @@ function Veg() {
     { id: 20, name: "Red Bell Pepper", weight: "500 g", price: 60, oldPrice: 80, image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400" }
   ];
 
+  // Filtering vegetables based on the name entered in the search box.
   const filteredVegetables = vegetables.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Calculating the total quantity of all items present in the cart.
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // This function adds the selected vegetable to the cart and displays a toast.
   const handleAdd = (item) => {
     dispatch(addToCart({ ...item, category: "veg" }));
     showToast(item.name);
@@ -74,6 +86,7 @@ function Veg() {
 
   return (
     <div className="veg-page">
+      {/* Displaying a toast message whenever a product is added to the cart. */}
       {toast && (
         <div className="cart-toast" key={toast.id}>
           <span className="toast-check">✓</span>
@@ -81,11 +94,13 @@ function Veg() {
         </div>
       )}
 
+      {/* Heading and short description of the vegetables page. */}
       <div className="veg-heading">
         <h1>Fresh Vegetables 🥦</h1>
         <p>Freshness delivered straight to your doorstep!</p>
       </div>
 
+      {/* Search bar used to find vegetables easily. */}
       <div className="veg-search">
         <input
           type="text"
@@ -95,13 +110,16 @@ function Veg() {
         />
       </div>
 
+      {/* Showing the total number of items added to the cart. */}
       <div className="veg-cart-summary">
         🛒 Cart Items: {totalCartItems}
       </div>
 
+      {/* Displaying the filtered vegetables in a grid layout. */}
       <div className="veg-grid">
         {filteredVegetables.map((item) => (
           <div className="veg-card" key={item.id}>
+            {/* Showing the vegetable image and its discount percentage. */}
             <div className="veg-image">
               <img src={item.image} alt={item.name} />
               <span className="veg-discount">
@@ -109,6 +127,7 @@ function Veg() {
               </span>
             </div>
 
+            {/* Displaying the vegetable name, weight and price. */}
             <div className="veg-details">
               <h3>{item.name}</h3>
               <p className="veg-weight">{item.weight}</p>
@@ -118,6 +137,8 @@ function Veg() {
                 <del>₹{item.oldPrice}</del>
               </div>
 
+              {/* Showing ADD TO CART if the product is not added.
+                  Otherwise, displaying quantity controls. */}
               {getQuantity(item.id) === 0 ? (
                 <button
                   className="add-cart-btn"
@@ -127,6 +148,7 @@ function Veg() {
                 </button>
               ) : (
                 <div className="quantity-controls">
+                  {/* Minus button decreases the quantity of the vegetable. */}
                   <button
                     onClick={() =>
                       dispatch(decreaseQuantity({
@@ -138,8 +160,10 @@ function Veg() {
                     −
                   </button>
 
+                  {/* Displaying the current quantity of the vegetable. */}
                   <span>{getQuantity(item.id)}</span>
 
+                  {/* Plus button increases the quantity of the vegetable. */}
                   <button onClick={() => handleAdd(item)}>+</button>
                 </div>
               )}
@@ -147,6 +171,7 @@ function Veg() {
           </div>
         ))}
 
+        {/* Displaying this message if no vegetables match the search. */}
         {filteredVegetables.length === 0 && (
           <p className="veg-empty">No vegetables found!</p>
         )}
